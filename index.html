@@ -1,0 +1,1332 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyVenus | Chic Private Doorstep Wellness for Women in Siliguri</title>
+  <meta name="description" content="OnlyVenus brings NSDC / Skill India certified male-to-female massage therapy exclusively for women across Siliguri. 20% Introductory Launch Rates from ₹699. Signed NDAs & zero recording." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Hind Siliguri (for crisp Bengali typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              deep: '#244035',
+              mid: '#446B5C',
+              soft: '#DCE7E1',
+              tint: '#F2F7F4'
+            },
+            gold: {
+              rich: '#C9A236',
+              champagne: '#E8C96B',
+              soft: '#FBF4E2'
+            },
+            blush: {
+              rose: '#D96B70',
+              coral: '#DF7A5E',
+              petal: '#FBECEE',
+              warm: '#FDF4F0'
+            },
+            ivory: {
+              silk: '#FCF9F3',
+              cream: '#F6EFE4'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', 'sans-serif']
+          },
+          boxShadow: {
+            'chic': '0 20px 50px -15px rgba(36, 64, 53, 0.14)',
+            'rose-glow': '0 14px 32px -6px rgba(217, 107, 112, 0.38)',
+            'gold-glow': '0 12px 30px -6px rgba(201, 162, 54, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FCF9F3;
+      color: #1D332A;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-bn {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* Chic Ambient Animations */
+    @keyframes floatBotanical {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatBotanical 7s ease-in-out infinite;
+    }
+
+    /* Glassmorphism */
+    .glass-nav {
+      background: rgba(252, 249, 243, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201, 162, 54, 0.25);
+    }
+
+    .glass-emerald {
+      background: linear-gradient(145deg, rgba(36, 64, 53, 0.96), rgba(48, 82, 68, 0.94));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(232, 201, 107, 0.32);
+    }
+
+    /* Therapy Card Hover & Image Zoom */
+    .therapy-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .therapy-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -14px rgba(36, 64, 53, 0.18);
+      border-color: #D96B70;
+    }
+    .therapy-card:hover .therapy-img {
+      transform: scale(1.06);
+    }
+    .therapy-img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FCF9F3; }
+    ::-webkit-scrollbar-thumb { background: #446B5C; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #244035; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-rose selection:text-white pb-24 md:pb-0">
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-[-12px] opacity-0 max-w-sm">
+    <div class="bg-sage-deep text-ivory-silk border border-gold-champagne/50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-blush-rose/25 text-gold-champagne flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-sparkles"></i>
+      </div>
+      <div>
+        <p id="toast-title" class="text-sm font-bold text-gold-champagne">Booking Summary Ready</p>
+        <p id="toast-desc" class="text-xs text-ivory-silk/90 mt-0.5">Opening Messenger with your selected session...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Launch & Bilingual Ribbon -->
+  <div class="bg-gradient-to-r from-sage-deep via-[#2E5244] to-sage-deep text-ivory-silk text-xs sm:text-sm py-2.5 px-4 text-center border-b border-gold-rich/30 relative z-40">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-flex items-center gap-1.5 bg-blush-rose text-white font-bold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Siliguri Launch Offer
+      </span>
+      <span class="font-medium">
+        <strong>20% OFF</strong> Introductory Rates (Starting <strong class="text-gold-champagne">₹699</strong>) •
+        <span class="font-bn text-gold-champagne/95">শুধুমাত্র নারীদের জন্য • সম্পূর্ণ গোপনীয়তা</span>
+      </span>
+      <a href="#concierge" class="underline decoration-gold-champagne text-gold-champagne hover:text-white font-semibold ml-1">
+        Book Now &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Chic Glass Navbar -->
+  <header class="sticky top-0 z-30 glass-nav transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sage-deep border border-gold-rich/60 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-gold-champagne" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M32 10C26 20 24 30 32 42C40 30 38 20 32 10Z" />
+            <path d="M32 42C20 38 14 28 16 18C23 22 28 30 32 42Z" />
+            <path d="M32 42C44 38 50 28 48 18C41 22 36 30 32 42Z" />
+            <path d="M32 44C18 44 10 38 8 30C16 31 24 36 32 44Z" />
+            <path d="M32 44C46 44 54 38 56 30C48 31 40 36 32 44Z" />
+            <path d="M22 50H42" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-sage-deep block leading-none">OnlyVenus</span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-blush-rose font-bold">Siliguri • Women Only</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-sage-deep">
+        <a href="#therapies" class="hover:text-blush-rose transition-colors">Therapies &amp; Rates</a>
+        <a href="#safety" class="hover:text-blush-rose transition-colors">NDA &amp; Safety</a>
+        <a href="#concierge" class="hover:text-blush-rose transition-colors">Book Session</a>
+        <a href="#reviews" class="hover:text-blush-rose transition-colors">Siliguri Reviews</a>
+        <a href="#faq" class="hover:text-blush-rose transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Language Accent Toggle + Direct Channels -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="lang-toggle" type="button" onclick="toggleBengaliAccent()"
+                class="inline-flex items-center gap-1.5 bg-blush-petal hover:bg-blush-rose/15 text-sage-deep border border-blush-rose/30 text-xs font-bold px-3 py-2 rounded-xl transition-colors"
+                title="Switch subtle Bengali / English subtitle highlights">
+          <span class="font-bn text-blush-rose">অ/A</span>
+          <span id="lang-toggle-label" class="hidden sm:inline">বাংলা + EN</span>
+        </button>
+
+        <a href="https://t.me/only_venus" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-[#229ED9] hover:bg-[#1b8bc2] text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition-transform hover:scale-[1.03]">
+          <i class="fa-brands fa-telegram text-base"></i>
+          <span class="hidden sm:inline">@only_venus</span>
+        </a>
+
+        <button type="button" onclick="openMessengerDirect()"
+                class="inline-flex items-center gap-1.5 bg-[#0084FF] hover:bg-[#0070db] text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition-transform hover:scale-[1.03]">
+          <i class="fa-brands fa-facebook-messenger text-base"></i>
+          <span class="hidden sm:inline">Messenger</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Vibrant Feminine Ambient Gradients -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blush-rose/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-12 right-0 w-[28rem] h-[28rem] rounded-full bg-gold-rich/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-sage-mid/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Vibrant Chic Editorial Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white/95 border border-blush-rose/30 px-4 py-1.5 rounded-full shadow-sm mb-5">
+            <span class="w-2 h-2 rounded-full bg-blush-rose"></span>
+            <span class="text-xs font-bold tracking-wider uppercase text-sage-deep">Now Open in Siliguri • 20% Introductory Offer</span>
+            <span class="text-xs font-bn font-semibold text-blush-rose">• নারীদের জন্য বিশেষ যত্ন</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.65rem] font-bold text-sage-deep leading-[1.1] tracking-tight mb-4">
+            Serene Doorstep Sanctuary, <span class="italic text-blush-rose">Exclusively for Women</span> in Siliguri.
+          </h1>
+
+          <p class="font-bn text-base sm:text-lg font-medium text-sage-mid mb-4" data-bn-block>
+            শিলিগুড়ির ব্যস্ততা ছেড়ে নিজের ঘর বা হোটেল রুমেই উপভোগ করুন নিরাপদ, পেশাদার ও সম্পূর্ণ গোপনীয় ওয়েলনেস থেরাপি।
+          </p>
+
+          <p class="text-sm sm:text-base text-sage-deep/85 leading-relaxed mb-7 max-w-2xl mx-auto lg:mx-0">
+            <strong>OnlyVenus</strong> brings <strong>NSDC / Skill India certified male-to-female massage therapy</strong> straight to your home or hotel room across Matigara, Sevoke Road, Pradhan Nagar, Bagdogra, Hakim Para, Shiv Mandir &amp; Champasari—protected by signed NDAs and a strict zero-recording policy.
+          </p>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-7">
+            <a href="#concierge"
+               class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blush-rose to-blush-coral hover:opacity-95 text-white font-bold px-7 py-4 rounded-2xl shadow-rose-glow transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+              <i class="fa-solid fa-sparkles"></i>
+              <span>Select Therapy &amp; Book (From ₹699)</span>
+            </a>
+
+            <button type="button" onclick="openMessengerDirect()"
+                    class="inline-flex items-center justify-center gap-2.5 bg-sage-deep hover:bg-sage-mid text-ivory-silk font-bold px-6 py-4 rounded-2xl shadow-chic transition-all hover:-translate-y-0.5 text-sm sm:text-base border border-gold-rich/40">
+              <i class="fa-brands fa-facebook-messenger text-[#4DA6FF] text-lg"></i>
+              <span>Chat on Messenger</span>
+            </button>
+          </div>
+
+          <!-- Quick Trust & Telegram Bar -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm">
+            <a href="https://t.me/only_venus" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-white hover:bg-sage-tint border border-sage-mid/25 px-4 py-2 rounded-xl font-bold text-sage-deep transition-colors shadow-sm">
+              <i class="fa-brands fa-telegram text-[#229ED9] text-base"></i>
+              <span>Telegram: @only_venus</span>
+            </a>
+            <a href="https://www.facebook.com/share/19MXNdwuMG/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-white hover:bg-sage-tint border border-sage-mid/25 px-4 py-2 rounded-xl font-bold text-sage-deep transition-colors shadow-sm">
+              <i class="fa-brands fa-facebook text-[#1877F2] text-base"></i>
+              <span>Official Facebook Page</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Chic Visual Collage + Launch Rate Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-emerald text-ivory-silk rounded-[2rem] p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+            <!-- Hero Wellness Banner Image -->
+            <div class="relative h-44 sm:h-48 rounded-2xl overflow-hidden mb-5 border border-gold-champagne/30">
+              <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://placehold.co/800x450/244035/E8C96B?text=OnlyVenus+Siliguri+Sanctuary'"
+                   alt="Serene aromatherapy spa candles and warm botanical oils"
+                   class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-sage-deep/90 via-sage-deep/30 to-transparent"></div>
+              <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-gold-champagne font-bold block">20% Off Launch Menu</span>
+                  <h2 class="font-serif text-2xl font-bold text-white leading-tight">Introductory Privileges</h2>
+                </div>
+                <span class="bg-blush-rose text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
+                  SAVE 20%
+                </span>
+              </div>
+            </div>
+
+            <!-- Transparent Post-20% Rate Snapshot -->
+            <div class="space-y-2.5 text-xs sm:text-sm mb-5">
+              <div class="flex items-center justify-between bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                <div>
+                  <span class="font-bold text-white block">Deep Tissue Massage</span>
+                  <span class="text-[11px] text-ivory-silk/75">60 Mins &amp; 90 Mins • Full Body</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] line-through text-ivory-silk/55 mr-1.5">₹2,499</span>
+                  <span class="font-bold text-base text-gold-champagne">₹1,999</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                <div>
+                  <span class="font-bold text-white block">Aromatherapy / Thai Massage</span>
+                  <span class="text-[11px] text-ivory-silk/75">60 Mins &amp; 90 Mins • Full Body</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] line-through text-ivory-silk/55 mr-1.5">₹1,875</span>
+                  <span class="font-bold text-base text-gold-champagne">₹1,499</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                <div>
+                  <span class="font-bold text-white block">Head / Foot / Back Relief</span>
+                  <span class="text-[11px] text-ivory-silk/75">30 Mins &amp; 45 Mins • Targeted</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] line-through text-ivory-silk/55 mr-1.5">₹875</span>
+                  <span class="font-bold text-base text-gold-champagne">₹699</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy Pill Footer -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-gold-champagne/20 text-[11px] text-ivory-silk/85">
+              <span><i class="fa-solid fa-shield-halved text-gold-champagne mr-1"></i> NSDC Certified • Signed NDA • Zero Recording</span>
+              <button onclick="openNdaModal()" class="text-gold-champagne underline font-semibold hover:text-white shrink-0">
+                Sample NDA
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED THERAPY MENU WITH PHOTOGRAPHY, AWARENESS GUIDE & LAUNCH RATES -->
+  <section id="therapies" class="py-16 sm:py-24 bg-ivory-cream/85 border-y border-gold-rich/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-blush-rose">Therapeutic Awareness &amp; Launch Rates</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-sage-deep mt-2 mb-3">Choose Your Ideal Wellness Ritual</h2>
+        <p class="font-bn text-sm sm:text-base text-sage-mid font-medium mb-2" data-bn-block>
+          আপনার শরীর ও মনের প্রয়োজন অনুযায়ী বেছে নিন পছন্দের থেরাপি — প্রতিটি সেশনে থাকছে ২০% উদ্বোধনী ছাড়।
+        </p>
+        <p class="text-xs sm:text-sm text-sage-deep/80">
+          Every rate below already reflects your <strong>20% Siliguri Introductory Launch Discount</strong>. Fresh linens, sanitized mats, and warm botanical oils are always included.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 reveal">
+        <button data-filter="all" class="filter-btn active bg-sage-deep text-gold-champagne font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition-all">
+          All Rituals (6)
+        </button>
+        <button data-filter="full" class="filter-btn bg-white hover:bg-blush-petal text-sage-deep border border-sage-mid/25 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">
+          Full Body • 60 &amp; 90 Mins (₹1,499 – ₹1,999)
+        </button>
+        <button data-filter="targeted" class="filter-btn bg-white hover:bg-blush-petal text-sage-deep border border-sage-mid/25 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">
+          Targeted Relief • 30 &amp; 45 Mins (₹699)
+        </button>
+      </div>
+
+      <!-- Therapy Cards Grid (Populated cleanly via JS so images, awareness notes & prices stay synced) -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="therapy-grid"></div>
+    </div>
+  </section>
+
+  <!-- SAFETY, CERTIFICATION & NDA PRIVACY SHIELD -->
+  <section id="safety" class="py-16 sm:py-24 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="glass-emerald text-ivory-silk rounded-[2rem] p-7 sm:p-12 lg:p-14 shadow-2xl relative overflow-hidden reveal">
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-blush-rose/15 blur-3xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-5">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-champagne mb-3">
+              <i class="fa-solid fa-shield-halved"></i> Zero-Compromise Women’s Safety
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-3">
+              Complete Trust, Dignity &amp; Privacy.
+            </h2>
+            <p class="font-bn text-sm sm:text-base text-gold-champagne/95 font-medium mb-4" data-bn-block>
+              প্রতিটি সেশনের আগে স্বাক্ষরিত এনডিএ (NDA) এবং সম্পূর্ণ অডিও/ভিডিও রেকর্ডিং নিষিদ্ধ — আপনার সুরক্ষা ও গোপনীয়তাই আমাদের প্রথম অঙ্গীকার।
+            </p>
+            <p class="text-xs sm:text-sm text-ivory-silk/85 leading-relaxed mb-6">
+              Welcoming a therapist into your private home or hotel room in Siliguri demands absolute confidence. Every OnlyVenus appointment follows strict, non-negotiable protection standards.
+            </p>
+            <button onclick="openNdaModal()"
+                    class="inline-flex items-center gap-2.5 bg-gold-rich hover:bg-gold-champagne text-sage-deep font-bold px-6 py-3.5 rounded-2xl shadow-gold-glow transition-all text-sm">
+              <i class="fa-solid fa-file-contract"></i>
+              <span>Read Sample Client NDA</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="bg-white/10 border border-gold-champagne/25 rounded-2xl p-5 backdrop-blur-sm">
+              <div class="w-10 h-10 rounded-xl bg-gold-rich/20 text-gold-champagne flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-1.5">NSDC / Skill India Certified Only</h3>
+              <p class="text-xs sm:text-sm text-ivory-silk/80 leading-relaxed">
+                Conducted exclusively by certified, trained male wellness practitioners following strict therapeutic draping and respectful etiquette.
+              </p>
+            </div>
+
+            <div class="bg-white/10 border border-gold-champagne/25 rounded-2xl p-5 backdrop-blur-sm">
+              <div class="w-10 h-10 rounded-xl bg-gold-rich/20 text-gold-champagne flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-file-signature"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-1.5">NDA Signed Prior to Session</h3>
+              <p class="text-xs sm:text-sm text-ivory-silk/80 leading-relaxed">
+                Before your therapy starts, a formal Non-Disclosure Agreement is signed—legally safeguarding your identity, residence, and booking.
+              </p>
+            </div>
+
+            <div class="bg-white/10 border border-blush-rose/40 rounded-2xl p-5 backdrop-blur-sm">
+              <div class="w-10 h-10 rounded-xl bg-blush-rose/25 text-blush-petal flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-video-slash"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-1.5">Zero Audio or Video Recording</h3>
+              <p class="text-xs sm:text-sm text-ivory-silk/80 leading-relaxed">
+                No photos, audio, or video content are ever recorded at any time. Phones remain switched off or stored away during your session.
+              </p>
+            </div>
+
+            <div class="bg-white/10 border border-gold-champagne/25 rounded-2xl p-5 backdrop-blur-sm">
+              <div class="w-10 h-10 rounded-xl bg-gold-rich/20 text-gold-champagne flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-pump-soap"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-1.5">Fresh Linens &amp; Sealed Oils</h3>
+              <p class="text-xs sm:text-sm text-ivory-silk/80 leading-relaxed">
+                Single-session crisp sheets, sanitized floor mats, skin-safe botanical oils, and complete sanitization upon arrival at your door.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SESSION BUILDER & DIRECT MESSENGER / TELEGRAM LAUNCHER -->
+  <section id="concierge" class="py-16 sm:py-24 bg-blush-warm/70 border-y border-blush-rose/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-blush-rose">Instant Private Booking</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-sage-deep mt-2 mb-3">Build Your Session &amp; Message Directly</h2>
+        <p class="font-bn text-sm sm:text-base text-sage-mid font-medium mb-2" data-bn-block>
+          নিচের অপশনগুলো বেছে নিয়ে সরাসরি মেসেঞ্জার বা টেলিগ্রামে বুকিং মেসেজ পাঠান।
+        </p>
+        <p class="text-xs sm:text-sm text-sage-deep/80">
+          Pick your therapy, duration, and Siliguri locality. Your discounted <strong>20% OFF launch rate</strong> is automatically calculated and loaded straight into <strong>Facebook Messenger</strong> or <strong>Telegram (@only_venus)</strong>.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start reveal">
+        
+        <!-- Left 7 Cols: Interactive Selector -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-chic border border-gold-rich/30 space-y-6">
+          
+          <!-- Step 1: Select Therapy with Discounted Price Badge -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-sage-mid mb-2.5">
+              1. Select Therapy (20% Off Launch Rates Shown)
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="config-therapy-options"></div>
+          </div>
+
+          <!-- Step 2: Duration & Visit Setting -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-sage-mid mb-2.5">
+                2. Session Duration
+              </label>
+              <div class="grid grid-cols-2 gap-2.5" id="config-duration-options"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-sage-mid mb-2.5">
+                3. Location Type
+              </label>
+              <div class="grid grid-cols-2 gap-2.5" id="config-setting-options">
+                <button type="button" data-setting="Home Visit"
+                        class="cfg-setting-btn py-3 px-3 rounded-xl border-2 border-blush-rose bg-blush-petal/70 text-sage-deep font-bold text-sm flex items-center justify-center gap-1.5 transition-all">
+                  <i class="fa-solid fa-house-chimney text-blush-rose text-xs"></i> Home Visit
+                </button>
+                <button type="button" data-setting="Hotel Room Visit"
+                        class="cfg-setting-btn py-3 px-3 rounded-xl border border-sage-mid/25 hover:border-blush-rose text-sage-deep font-medium text-sm flex items-center justify-center gap-1.5 transition-all">
+                  <i class="fa-solid fa-hotel text-blush-rose text-xs"></i> Hotel Room
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Siliguri Area & Preferred Time -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="config-area" class="block text-xs font-bold uppercase tracking-wider text-sage-mid mb-2.5">
+                4. Siliguri Neighborhood
+              </label>
+              <select id="config-area"
+                      class="w-full px-4 py-3 rounded-xl border border-sage-mid/30 bg-ivory-silk text-sage-deep font-semibold text-sm focus:outline-none focus:border-blush-rose">
+                <option value="Matigara">Matigara</option>
+                <option value="Sevoke Road">Sevoke Road</option>
+                <option value="Pradhan Nagar">Pradhan Nagar</option>
+                <option value="Bagdogra">Bagdogra</option>
+                <option value="Hakim Para">Hakim Para</option>
+                <option value="Shiv Mandir">Shiv Mandir</option>
+                <option value="Champasari">Champasari</option>
+                <option value="Khalpara / Central Siliguri">Khalpara / Central Siliguri</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="config-time" class="block text-xs font-bold uppercase tracking-wider text-sage-mid mb-2.5">
+                5. Preferred Time Window
+              </label>
+              <select id="config-time"
+                      class="w-full px-4 py-3 rounded-xl border border-sage-mid/30 bg-ivory-silk text-sage-deep font-semibold text-sm focus:outline-none focus:border-blush-rose">
+                <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                <option value="Evening (4 PM – 8 PM)" selected>Evening (4 PM – 8 PM)</option>
+                <option value="Night (8 PM – 10:30 PM)">Night (8 PM – 10:30 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 4: Message Language Preference -->
+          <div class="bg-sage-tint border border-sage-mid/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-sage-deep">Booking Message Language</p>
+              <p class="text-xs text-sage-mid">Send your inquiry in English or Bengali + English</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="msg-lang-en" onclick="setMsgLang('en')"
+                      class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sage-deep text-gold-champagne transition-colors">
+                English
+              </button>
+              <button type="button" id="msg-lang-bn" onclick="setMsgLang('bn')"
+                      class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-sage-deep border border-sage-mid/25 font-bn transition-colors">
+                বাংলা + English
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 Cols: Live Summary Card & Direct Messenger / Telegram Launchers -->
+        <div class="lg:col-span-5 glass-emerald text-ivory-silk rounded-3xl p-6 sm:p-8 shadow-2xl sticky top-24">
+          <div class="flex items-center justify-between border-b border-gold-champagne/25 pb-4 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-champagne block">Your Launch Rate (20% Off)</span>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="summary-discounted-price" class="font-serif text-3xl sm:text-4xl font-bold text-white">₹1,999</span>
+                <span id="summary-original-price" class="text-sm line-through text-ivory-silk/55">₹2,499</span>
+                <span class="text-[11px] bg-blush-rose text-white font-bold px-2 py-0.5 rounded-full">20% OFF</span>
+              </div>
+            </div>
+            <button type="button" onclick="copyBookingMessage()"
+                    class="text-xs bg-white/10 hover:bg-white/20 text-gold-champagne px-3 py-2 rounded-xl font-semibold flex items-center gap-1.5 transition-colors">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+
+          <!-- Live Formatted Message Box -->
+          <div class="bg-black/25 border border-gold-champagne/25 rounded-2xl p-4 mb-5 text-xs sm:text-sm text-ivory-silk/95 leading-relaxed whitespace-pre-line font-sans" id="live-message-preview"></div>
+
+          <!-- Primary Direct Action 1: Facebook Messenger with Selected Options -->
+          <button type="button" onclick="openMessengerWithSelection()"
+                  class="w-full py-4 px-5 rounded-2xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5 mb-3">
+            <i class="fa-brands fa-facebook-messenger text-xl"></i>
+            <span>Open Facebook Messenger with Selection</span>
+          </button>
+
+          <!-- Primary Direct Action 2: Telegram with Selected Options -->
+          <a id="telegram-send-btn" href="https://t.me/only_venus" target="_blank" rel="noopener noreferrer"
+             class="w-full py-4 px-5 rounded-2xl bg-[#229ED9] hover:bg-[#1a8bc2] text-white font-bold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5 mb-3">
+            <i class="fa-brands fa-telegram text-xl"></i>
+            <span>Send on Telegram (@only_venus)</span>
+          </a>
+
+          <!-- Fallback Direct Facebook Page Link -->
+          <div class="text-center">
+            <a href="https://www.facebook.com/share/19MXNdwuMG/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs text-gold-champagne hover:text-white underline font-medium">
+              <span>Or visit OnlyVenus Facebook Page directly</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 TESTIMONIALS FROM BENGALI WOMEN IN SILIGURI -->
+  <section id="reviews" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-blush-rose">Siliguri Women’s Experiences</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-sage-deep mt-2">Trusted Across Siliguri Neighborhoods</h2>
+          <p class="font-bn text-sm sm:text-base text-sage-mid font-medium mt-1" data-bn-block>
+            শিলিগুড়ির বিভিন্ন এলাকার নারীদের অভিজ্ঞতা ও মতামত।
+          </p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="review-filters">
+          <button data-rfilter="all" class="rfilter-btn active bg-sage-deep text-gold-champagne text-xs font-bold px-4 py-2 rounded-full transition-all">
+            All Reviews (8)
+          </button>
+          <button data-rfilter="Home Visit" class="rfilter-btn bg-white border border-sage-mid/25 text-sage-deep hover:bg-blush-petal text-xs font-bold px-4 py-2 rounded-full transition-all">
+            Home Visits (6)
+          </button>
+          <button data-rfilter="Hotel Visit" class="rfilter-btn bg-white border border-sage-mid/25 text-sage-deep hover:bg-blush-petal text-xs font-bold px-4 py-2 rounded-full transition-all">
+            Hotel Visits (2)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5" id="testimonials-grid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section id="faq" class="py-16 sm:py-24 bg-ivory-cream/85 border-t border-gold-rich/20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-blush-rose">Client Awareness &amp; FAQ</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-deep mt-2">Helpful Answers Before Your First Session</h2>
+      </div>
+
+      <div class="space-y-3.5 reveal">
+        <div class="faq-item bg-white rounded-2xl border border-sage-mid/20 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sage-deep text-sm sm:text-base hover:bg-blush-petal/40 transition-colors">
+            <span>Are the prices shown (₹1,999 / ₹1,499 / ₹699) final after the 20% discount?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-blush-rose transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-sage-deep/85 leading-relaxed border-t border-sage-mid/10 pt-3">
+            Yes! For our Siliguri launch, the <strong>20% Introductory Offer</strong> brings Full-Body <strong>Deep Tissue</strong> to <strong>₹1,999</strong> (regularly ₹2,499), Full-Body <strong>Aromatherapy</strong> and <strong>Thai Massage</strong> to <strong>₹1,499</strong> (regularly ₹1,875), and Targeted <strong>Head, Foot, or Back</strong> sessions to <strong>₹699</strong> (regularly ₹875). Confirm your preferred duration (60/90 mins or 30/45 mins) directly in Messenger or Telegram.
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-2xl border border-sage-mid/20 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sage-deep text-sm sm:text-base hover:bg-blush-petal/40 transition-colors">
+            <span>How does the pre-session NDA and zero-recording policy protect me?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-blush-rose transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-sage-deep/85 leading-relaxed border-t border-sage-mid/10 pt-3">
+            Before your therapy begins, a formal Non-Disclosure Agreement (NDA) is signed so your identity, address, and appointment remain 100% confidential. Additionally, zero audio, photo, or video recording is strictly enforced—phones remain powered down or stored away throughout your session.
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-2xl border border-sage-mid/20 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sage-deep text-sm sm:text-base hover:bg-blush-petal/40 transition-colors">
+            <span>What items do you bring to my home or hotel room in Siliguri?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-blush-rose transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-sage-deep/85 leading-relaxed border-t border-sage-mid/10 pt-3">
+            We arrive punctual and discreetly dressed with freshly laundered single-use sheets, a sanitized portable floor mat (for Thai or floor bodywork), warm skin-safe botanical oils, and clinical hygiene supplies. Proper professional draping is maintained at all times.
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-2xl border border-sage-mid/20 overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sage-deep text-sm sm:text-base hover:bg-blush-petal/40 transition-colors">
+            <span>Which areas of Siliguri do you serve?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-blush-rose transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-sage-deep/85 leading-relaxed border-t border-sage-mid/10 pt-3">
+            We cover residential homes and hotels across <strong>Matigara, Sevoke Road, Pradhan Nagar, Bagdogra, Hakim Para, Shiv Mandir, Champasari, and Central Siliguri</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-sage-deep text-ivory-silk pt-14 pb-12 border-t border-gold-rich/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-serif text-3xl font-bold text-gold-champagne block mb-2">OnlyVenus</span>
+          <p class="font-bn text-xs text-gold-champagne/90 mb-2">শুধুমাত্র নারীদের জন্য নিরাপদ ও গোপনীয় হোম ও হোটেল ওয়েলনেস সেবা।</p>
+          <p class="text-xs sm:text-sm text-ivory-silk/80 leading-relaxed">
+            NSDC / Skill India certified male-to-female outcall massage therapy exclusively for women in Siliguri. Signed NDAs &amp; zero recording guaranteed.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-champagne mb-3">Siliguri Coverage</h4>
+          <p class="text-xs sm:text-sm text-ivory-silk/80 leading-relaxed">
+            Matigara • Sevoke Road • Pradhan Nagar • Bagdogra • Hakim Para • Shiv Mandir • Champasari • Khalpara
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold-champagne mb-3">Direct Private Channels</h4>
+          <div class="flex flex-col gap-2.5">
+            <button type="button" onclick="openMessengerWithSelection()"
+                    class="inline-flex items-center gap-2.5 text-sm text-ivory-silk hover:text-gold-champagne transition-colors text-left">
+              <i class="fa-brands fa-facebook-messenger text-[#4DA6FF] text-lg"></i>
+              <span>Message on Facebook Messenger</span>
+            </button>
+            <a href="https://t.me/only_venus" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 text-sm text-ivory-silk hover:text-gold-champagne transition-colors">
+              <i class="fa-brands fa-telegram text-[#229ED9] text-lg"></i>
+              <span>Telegram: @only_venus</span>
+            </a>
+            <a href="https://www.facebook.com/share/19MXNdwuMG/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 text-sm text-ivory-silk hover:text-gold-champagne transition-colors">
+              <i class="fa-brands fa-facebook text-[#1877F2] text-lg"></i>
+              <span>Official Facebook Page</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-silk/65">
+        <p>&copy; 2026 OnlyVenus Siliguri. Strictly Therapeutic Wellness • Female Clients Only.</p>
+        <p>NSDC / Skill India Certified • Pre-Session NDA • Zero Recording</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PERSISTENT QUICK-CONNECT DOCK (Mobile Bottom Bar & Desktop Floating Pill) -->
+  <div class="fixed bottom-0 inset-x-0 md:inset-x-auto md:bottom-6 md:right-6 z-40 bg-sage-deep/95 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border-t md:border-none border-gold-rich/30 p-3 md:p-0">
+    <div class="max-w-md mx-auto md:max-w-none flex items-center justify-center gap-2.5">
+      <button type="button" onclick="openMessengerWithSelection()"
+              class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#0084FF] hover:bg-[#0070db] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl md:rounded-full shadow-xl transition-transform hover:scale-105">
+        <i class="fa-brands fa-facebook-messenger text-base"></i>
+        <span>Messenger</span>
+      </button>
+      <a href="https://t.me/only_venus" target="_blank" rel="noopener noreferrer"
+         class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1a8bc2] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl md:rounded-full shadow-xl transition-transform hover:scale-105">
+        <i class="fa-brands fa-telegram text-base"></i>
+        <span>Telegram</span>
+      </a>
+      <a href="#concierge"
+         class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-blush-rose hover:bg-blush-coral text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl md:rounded-full shadow-xl transition-transform hover:scale-105">
+        <i class="fa-solid fa-sparkles"></i>
+        <span>From ₹699</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SAMPLE NDA MODAL -->
+  <div id="nda-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-ivory-silk text-sage-deep max-w-lg w-full rounded-3xl p-6 sm:p-8 border-2 border-gold-rich shadow-2xl relative">
+      <button onclick="closeNdaModal()" aria-label="Close NDA Preview"
+              class="absolute top-5 right-5 w-9 h-9 rounded-full bg-blush-petal hover:bg-blush-rose text-sage-deep hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-blush-rose text-xs font-bold uppercase tracking-widest mb-1.5">
+        <i class="fa-solid fa-file-shield"></i> Confidentiality Guarantee
+      </div>
+      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sage-deep mb-4">OnlyVenus Client Privacy &amp; NDA</h3>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-mid/20 text-xs sm:text-sm space-y-3 text-sage-deep/90 leading-relaxed max-h-72 overflow-y-auto">
+        <p><strong>1. Legal Non-Disclosure:</strong> The therapist agrees that the Client’s name, Messenger/Telegram handle, residential or hotel room address in Siliguri, and session details remain strictly confidential forever.</p>
+        <p><strong>2. Zero Audio, Photo, or Video Recording:</strong> No camera, microphone, or phone recording feature is ever active before, during, or after your session.</p>
+        <p><strong>3. Certified Therapeutic Etiquette:</strong> Strictly professional wellness therapy conducted by an NSDC / Skill India certified therapist for female clients only, with respectful draping throughout.</p>
+        <p><strong>4. Immediate Chat Erasure Option:</strong> Upon request after your appointment, all coordination messages are permanently cleared.</p>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeNdaModal()"
+                class="px-6 py-2.5 rounded-xl bg-sage-deep text-gold-champagne font-bold text-sm hover:bg-sage-mid transition-colors">
+          Understood
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // 1. Rich Therapy Catalog with Curated Spa Photography, Awareness Descriptions & Post-20% Launch Rates
+    const therapiesCatalog = [
+      {
+        id: "deep-tissue",
+        name: "Deep Tissue Massage",
+        bnName: "ডিপ টিস্যু ম্যাসাজ",
+        category: "full",
+        badge: "Full Body • Knot Relief",
+        durations: "60 Mins • 90 Mins",
+        originalPrice: "₹2,499",
+        discountedPrice: "₹1,999",
+        image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/800x520/244035/E8C96B?text=Deep+Tissue+Therapy",
+        whatItIs: "Slow, deliberate, anatomically targeted pressure reaching deeper muscle layers and fascia.",
+        idealFor: "Chronic upper-back stiffness, stubborn shoulder knots, and physical fatigue.",
+        tags: ["Deep Pressure", "Posture Reset", "20% Off"]
+      },
+      {
+        id: "aromatherapy",
+        name: "Aromatherapy Massage",
+        bnName: "অ্যারোমাথেরাপি ম্যাসাজ",
+        category: "full",
+        badge: "Full Body • Most Loved",
+        durations: "60 Mins • 90 Mins",
+        originalPrice: "₹1,875",
+        discountedPrice: "₹1,499",
+        image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/800x520/446B5C/FCF9F3?text=Aromatherapy+Ritual",
+        whatItIs: "Gentle, rhythmic, flowing strokes paired with warm calming essential oil blends.",
+        idealFor: "Mental stress, anxiety, emotional exhaustion, and deep restorative sleep.",
+        tags: ["Warm Botanical Oils", "Deep Calm", "20% Off"]
+      },
+      {
+        id: "thai",
+        name: "Traditional Thai Massage",
+        bnName: "ট্র্যাডিশনাল থাই ম্যাসাজ",
+        category: "full",
+        badge: "Full Body • No Oil",
+        durations: "60 Mins • 90 Mins",
+        originalPrice: "₹1,875",
+        discountedPrice: "₹1,499",
+        image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/800x520/244035/FBECEE?text=Traditional+Thai+Massage",
+        whatItIs: "Assisted yoga-inspired stretching and rhythmic palm acupressure on a sanitized floor mat over comfortable clothing.",
+        idealFor: "Body stiffness, low energy, hip/spine tightness, and women preferring oil-free therapy.",
+        tags: ["Oil-Free", "Assisted Stretch", "20% Off"]
+      },
+      {
+        id: "head",
+        name: "Head & Scalp Relief",
+        bnName: "হেড ও স্ক্যাল্প ম্যাসাজ",
+        category: "targeted",
+        badge: "Targeted • Express Reset",
+        durations: "30 Mins • 45 Mins",
+        originalPrice: "₹875",
+        discountedPrice: "₹699",
+        image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/800x520/D96B70/FCF9F3?text=Head+%26+Scalp+Relief",
+        whatItIs: "Soothing cranial, temple, jawline, and upper-neck acupressure with optional warm nourishing oil.",
+        idealFor: "Migraines, heavy screen-time eye strain, insomnia, and mental overwhelm.",
+        tags: ["Migraine Ease", "30 / 45 Mins", "20% Off"]
+      },
+      {
+        id: "foot",
+        name: "Foot Reflexology Massage",
+        bnName: "ফুট রিফ্লেক্সোলজি ম্যাসাজ",
+        category: "targeted",
+        badge: "Targeted • Travel Recovery",
+        durations: "30 Mins • 45 Mins",
+        originalPrice: "₹875",
+        discountedPrice: "₹699",
+        image: "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/800x520/446B5C/E8C96B?text=Foot+Reflexology",
+        whatItIs: "Focused sole pressure-point reflexology and lower-calf massage to restore circulation.",
+        idealFor: "Bagdogra flight fatigue, shopping walks, heels discomfort, and heavy legs.",
+        tags: ["Sole Acupressure", "30 / 45 Mins", "20% Off"]
+      },
+      {
+        id: "back",
+        name: "Focused Back & Shoulder",
+        bnName: "ব্যাক ও শোল্ডার ম্যাসাজ",
+        category: "targeted",
+        badge: "Targeted • Desk Relief",
+        durations: "30 Mins • 45 Mins",
+        originalPrice: "₹875",
+        discountedPrice: "₹699",
+        image: "https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=800&q=80",
+        fallback: "https://placehold.co/800x520/244035/E8C96B?text=Back+%26+Shoulder+Focus",
+        whatItIs: "Concentrated therapeutic strokes across cervical neck, shoulder blades, and lumbar lower back.",
+        idealFor: "Work-from-home posture ache, driving tension, and quick evening unwinding.",
+        tags: ["Neck & Lumbar", "30 / 45 Mins", "20% Off"]
+      }
+    ];
+
+    function renderTherapyCards(filter = "all") {
+      const grid = document.getElementById("therapy-grid");
+      grid.innerHTML = "";
+      const list = filter === "all"
+        ? therapiesCatalog
+        : therapiesCatalog.filter(t => t.category === filter);
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "therapy-card bg-white rounded-3xl overflow-hidden border border-sage-mid/20 flex flex-col justify-between shadow-sm";
+        card.innerHTML = `
+          <div>
+            <!-- Therapy Photography Header -->
+            <div class="relative h-48 overflow-hidden bg-sage-deep">
+              <img src="${item.image}"
+                   onerror="this.src='${item.fallback}'"
+                   alt="${item.name} wellness setup"
+                   class="therapy-img w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 bg-white/95 text-sage-deep text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                ${item.badge}
+              </span>
+              <span class="absolute top-3.5 right-3.5 bg-blush-rose text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                ${item.durations}
+              </span>
+              <div class="absolute bottom-3 left-4 right-4 flex items-baseline justify-between text-white">
+                <span class="font-bn text-xs text-gold-champagne font-semibold">${item.bnName}</span>
+                <div>
+                  <span class="text-xs line-through text-white/70 mr-1">${item.originalPrice}</span>
+                  <span class="text-xl font-extrabold text-gold-champagne">${item.discountedPrice}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Awareness Body -->
+            <div class="p-6">
+              <h3 class="font-serif text-2xl font-bold text-sage-deep mb-2">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-sage-deep/85 leading-relaxed mb-3">
+                <strong class="text-sage-deep">How it works:</strong> ${item.whatItIs}
+              </p>
+              <p class="text-xs sm:text-sm text-sage-mid leading-relaxed mb-4 bg-sage-tint/80 p-3 rounded-xl border border-sage-mid/15">
+                <strong class="text-blush-rose">Best for:</strong> ${item.idealFor}
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.map(tag => `<span class="text-[11px] bg-ivory-silk border border-gold-rich/30 text-sage-deep font-semibold px-2.5 py-0.5 rounded-md">${tag}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button type="button" onclick="selectTherapyForBooking('${item.id}')"
+                    class="w-full py-3 px-4 rounded-xl bg-sage-deep hover:bg-blush-rose text-gold-champagne hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+              <span>Book ${item.name} (${item.discountedPrice})</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Category Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("active", "bg-sage-deep", "text-gold-champagne", "shadow-md");
+          b.classList.add("bg-white", "text-sage-deep", "border", "border-sage-mid/25");
+        });
+        btn.classList.add("active", "bg-sage-deep", "text-gold-champagne", "shadow-md");
+        btn.classList.remove("bg-white", "text-sage-deep", "border", "border-sage-mid/25");
+        renderTherapyCards(btn.dataset.filter);
+      });
+    });
+
+    // 2. Interactive Session Configurator & Pre-Filled Messenger / Telegram Generator
+    const bookingState = {
+      therapyId: "deep-tissue",
+      duration: "60 Mins",
+      setting: "Home Visit",
+      area: "Matigara",
+      time: "Evening (4 PM – 8 PM)",
+      msgLang: "en"
+    };
+
+    function getSelectedTherapyObj() {
+      return therapiesCatalog.find(t => t.id === bookingState.therapyId) || therapiesCatalog[0];
+    }
+
+    function renderConfiguratorTherapies() {
+      const container = document.getElementById("config-therapy-options");
+      container.innerHTML = "";
+      therapiesCatalog.forEach(item => {
+        const isSelected = item.id === bookingState.therapyId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "text-left px-4 py-3 rounded-xl border-2 border-blush-rose bg-blush-petal/75 text-sage-deep font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition-all shadow-sm"
+          : "text-left px-4 py-3 rounded-xl border border-sage-mid/25 hover:border-blush-rose text-sage-deep font-medium text-xs sm:text-sm flex items-center justify-between gap-2 transition-all";
+        btn.innerHTML = `
+          <span class="truncate">${item.name}</span>
+          <span class="shrink-0 text-xs font-extrabold px-2 py-0.5 rounded-md ${isSelected ? 'bg-blush-rose text-white' : 'bg-ivory-cream text-sage-deep'}">${item.discountedPrice}</span>
+        `;
+        btn.addEventListener("click", () => {
+          bookingState.therapyId = item.id;
+          renderConfiguratorTherapies();
+          renderDurationOptions();
+          updateBookingPreview();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderDurationOptions() {
+      const container = document.getElementById("config-duration-options");
+      const therapy = getSelectedTherapyObj();
+      const durations = therapy.category === "full"
+        ? ["60 Mins", "90 Mins"]
+        : ["30 Mins", "45 Mins"];
+
+      if (!durations.includes(bookingState.duration)) {
+        bookingState.duration = durations[0];
+      }
+
+      container.innerHTML = "";
+      durations.forEach(dur => {
+        const isSelected = bookingState.duration === dur;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "py-3 px-3 rounded-xl border-2 border-blush-rose bg-blush-petal/75 text-sage-deep font-bold text-sm transition-all"
+          : "py-3 px-3 rounded-xl border border-sage-mid/25 hover:border-blush-rose text-sage-deep font-medium text-sm transition-all";
+        btn.textContent = dur;
+        btn.addEventListener("click", () => {
+          bookingState.duration = dur;
+          renderDurationOptions();
+          updateBookingPreview();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function buildFormattedMessage() {
+      const t = getSelectedTherapyObj();
+      if (bookingState.msgLang === "bn") {
+        return `নমস্কার OnlyVenus Siliguri, আমি একটি প্রাইভেট সেশন বুক করতে চাই (শুধুমাত্র নারীদের জন্য):
+
+• Therapy: ${t.name} (${t.bnName})
+• Duration: ${bookingState.duration}
+• Launch Offer Rate (20% Off): ${t.discountedPrice} (Regular ${t.originalPrice})
+• Location: ${bookingState.setting} — ${bookingState.area}, Siliguri
+• Preferred Time: ${bookingState.time}
+
+দয়া করে আপনার উপলব্ধ স্লট জানান।`;
+      }
+
+      return `Hello OnlyVenus Siliguri, I would like to book a private women-only session:
+
+• Therapy: ${t.name}
+• Duration: ${bookingState.duration}
+• Introductory Rate (20% Off): ${t.discountedPrice} (Regular ${t.originalPrice})
+• Location: ${bookingState.setting} (${bookingState.area}, Siliguri)
+• Preferred Time: ${bookingState.time}
+
+Please confirm available slots and pre-session NDA details.`;
+    }
+
+    function updateBookingPreview() {
+      const t = getSelectedTherapyObj();
+      document.getElementById("summary-discounted-price").textContent = t.discountedPrice;
+      document.getElementById("summary-original-price").textContent = t.originalPrice;
+
+      const message = buildFormattedMessage();
+      document.getElementById("live-message-preview").textContent = message;
+
+      // Update Telegram Direct URL with pre-filled encoded text
+      const tgBtn = document.getElementById("telegram-send-btn");
+      tgBtn.href = `https://t.me/only_venus?text=${encodeURIComponent(message)}`;
+    }
+
+    function selectTherapyForBooking(therapyId) {
+      bookingState.therapyId = therapyId;
+      renderConfiguratorTherapies();
+      renderDurationOptions();
+      updateBookingPreview();
+      document.getElementById("concierge").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setMsgLang(lang) {
+      bookingState.msgLang = lang;
+      const enBtn = document.getElementById("msg-lang-en");
+      const bnBtn = document.getElementById("msg-lang-bn");
+      if (lang === "en") {
+        enBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sage-deep text-gold-champagne transition-colors";
+        bnBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-sage-deep border border-sage-mid/25 font-bn transition-colors";
+      } else {
+        bnBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sage-deep text-gold-champagne font-bn transition-colors";
+        enBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-sage-deep border border-sage-mid/25 transition-colors";
+      }
+      updateBookingPreview();
+    }
+
+    // Bind Setting Buttons (Home vs Hotel)
+    document.querySelectorAll(".cfg-setting-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cfg-setting-btn").forEach(b => {
+          b.classList.remove("border-2", "border-blush-rose", "bg-blush-petal/70", "font-bold");
+          b.classList.add("border", "border-sage-mid/25", "font-medium");
+        });
+        btn.classList.remove("border", "border-sage-mid/25", "font-medium");
+        btn.classList.add("border-2", "border-blush-rose", "bg-blush-petal/70", "font-bold");
+        bookingState.setting = btn.dataset.setting;
+        updateBookingPreview();
+      });
+    });
+
+    document.getElementById("config-area").addEventListener("change", (e) => {
+      bookingState.area = e.target.value;
+      updateBookingPreview();
+    });
+
+    document.getElementById("config-time").addEventListener("change", (e) => {
+      bookingState.time = e.target.value;
+      updateBookingPreview();
+    });
+
+    // 3. Direct Facebook Messenger Integration with Selected Options
+    function showToast(title, desc) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-desc").textContent = desc;
+      toast.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-[-12px]", "opacity-0");
+      });
+      setTimeout(() => {
+        toast.classList.add("translate-y-[-12px]", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 4200);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Clipboard copy failed", err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyBookingMessage() {
+      const msg = buildFormattedMessage();
+      copyTextToClipboard(msg);
+      showToast("Booking Message Copied!", "Paste directly into Messenger or Telegram.");
+    }
+
+    function openMessengerWithSelection() {
+      const msg = buildFormattedMessage();
+      copyTextToClipboard(msg);
+      showToast(
+        "Selection Copied & Opening Messenger!",
+        "Your chosen therapy & ₹ rate are copied—just tap Paste & Send in Messenger."
+      );
+      // Opens Facebook Messenger directly with text parameter + fallback to Facebook share page
+      const messengerUrl = `https://www.facebook.com/messages/t/?text=${encodeURIComponent(msg)}`;
+      const fbShareUrl = `https://www.facebook.com/share/19MXNdwuMG/`;
+      setTimeout(() => {
+        const win = window.open(fbShareUrl, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = messengerUrl;
+        }
+      }, 450);
+    }
+
+    function openMessengerDirect() {
+      openMessengerWithSelection();
+    }
+
+    // 4. Subtle Bengali Bilingual Accent Toggle
+    let showBnAccents = true;
+    function toggleBengaliAccent() {
+      showBnAccents = !showBnAccents;
+      document.querySelectorAll("[data-bn-block]").forEach(el => {
+        el.classList.toggle("hidden", !showBnAccents);
+      });
+      document.getElementById("lang-toggle-label").textContent = showBnAccents ? "বাংলা + EN" : "EN Only";
+    }
+
+    // 5. 8 Pre-Added Testimonials from Bengali Women in Siliguri
+    const testimonialsData = [
+      {
+        name: "Ananya Chatterjee",
+        area: "Matigara",
+        visitType: "Home Visit",
+        therapy: "Deep Tissue • ₹1,999",
+        quote: "অসাধারণ অভিজ্ঞতা! Signing the NDA right at my doorstep and seeing the NSDC certification gave me total peace of mind. My chronic upper-back pain felt noticeably lighter."
+      },
+      {
+        name: "Moumita Bose",
+        area: "Sevoke Road",
+        visitType: "Home Visit",
+        therapy: "Aromatherapy • ₹1,499",
+        quote: "The warm essential oils and calm pacing felt like a luxury spa inside my own bedroom without dealing with Sevoke Road traffic. Truly respectful and punctual."
+      },
+      {
+        name: "Debjani Sen",
+        area: "Pradhan Nagar",
+        visitType: "Home Visit",
+        therapy: "Back & Shoulder • ₹699",
+        quote: "The ₹699 launch offer for a focused back and neck session is unbeatable. Fresh linens, zero awkwardness, and strict adherence to their zero-recording rule."
+      },
+      {
+        name: "Rupsa Mukherjee",
+        area: "Bagdogra",
+        visitType: "Hotel Visit",
+        therapy: "Traditional Thai • ₹1,499",
+        quote: "Booked at my hotel near Bagdogra after a long flight. Discreet arrival, wonderful assisted stretching on a sanitized mat, and I slept peacefully all night."
+      },
+      {
+        name: "Barnali Roy",
+        area: "Hakim Para",
+        visitType: "Home Visit",
+        therapy: "Head & Scalp • ₹699",
+        quote: "খুবই ভদ্র ও পেশাদার ব্যবহার। Having a dedicated women-only service in Siliguri with proper NDA confidentiality makes all the difference for working women."
+      },
+      {
+        name: "Sreeparna Dasgupta",
+        area: "Shiv Mandir",
+        visitType: "Home Visit",
+        therapy: "Foot Reflexology • ₹699",
+        quote: "My feet and calves were exhausted after standing all week. Messaged on Telegram, got the 20% off rate immediately, and felt completely refreshed."
+      },
+      {
+        name: "Tanusree Ghosh",
+        area: "Champasari",
+        visitType: "Home Visit",
+        therapy: "Aromatherapy • ₹1,499",
+        quote: "Clean, hygienic, and deeply calming. Loved how courteous the therapist was from arrival to wrap-up. Highly recommended for women in Siliguri."
+      },
+      {
+        name: "Rituparna Saha",
+        area: "Matigara",
+        visitType: "Hotel Visit",
+        therapy: "Deep Tissue • ₹1,999",
+        quote: "Stayed in Matigara for two days and booked a 90-minute Deep Tissue session in my room. Complete privacy, verified credentials, and genuine therapeutic relief."
+      }
+    ];
+
+    function renderTestimonials(filter = "all") {
+      const grid = document.getElementById("testimonials-grid");
+      grid.innerHTML = "";
+      const filtered = filter === "all"
+        ? testimonialsData
+        : testimonialsData.filter(item => item.visitType === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl p-5 sm:p-6 border border-sage-mid/20 shadow-sm hover:shadow-chic transition-all flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex text-gold-rich text-xs gap-0.5">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${item.visitType === 'Hotel Visit' ? 'bg-gold-soft text-sage-deep' : 'bg-blush-petal text-blush-rose'}">
+                ${item.visitType}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-sage-deep/85 italic leading-relaxed mb-4">“${item.quote}”</p>
+          </div>
+          <div class="pt-3 border-t border-sage-mid/10">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-sm text-sage-deep">${item.name}</p>
+              <span class="text-[11px] text-sage-mid font-semibold"><i class="fa-solid fa-location-dot text-blush-rose mr-1"></i>${item.area}</span>
+            </div>
+            <p class="text-[11px] text-blush-rose font-bold mt-0.5">${item.therapy}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".rfilter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rfilter-btn").forEach(b => {
+          b.classList.remove("active", "bg-sage-deep", "text-gold-champagne");
+          b.classList.add("bg-white", "text-sage-deep", "border", "border-sage-mid/25");
+        });
+        btn.classList.add("active", "bg-sage-deep", "text-gold-champagne");
+        btn.classList.remove("bg-white", "text-sage-deep", "border", "border-sage-mid/25");
+        renderTestimonials(btn.dataset.rfilter);
+      });
+    });
+
+    // 6. NDA Modal & FAQ Accordion
+    function openNdaModal() {
+      const modal = document.getElementById("nda-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeNdaModal() {
+      const modal = document.getElementById("nda-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("nda-modal").addEventListener("click", (e) => {
+      if (e.target.id === "nda-modal") closeNdaModal();
+    });
+
+    document.querySelectorAll(".faq-trigger").forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector("i");
+        const isOpen = !content.classList.contains("hidden");
+
+        document.querySelectorAll(".faq-content").forEach(c => c.classList.add("hidden"));
+        document.querySelectorAll(".faq-trigger i").forEach(i => i.classList.remove("rotate-180"));
+
+        if (!isOpen) {
+          content.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+        }
+      });
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Initialize Everything on Page Load
+    renderTherapyCards("all");
+    renderConfiguratorTherapies();
+    renderDurationOptions();
+    updateBookingPreview();
+    renderTestimonials("all");
+  </script>
+</body>
+</html>
+```
